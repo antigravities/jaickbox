@@ -3,7 +3,10 @@ a shitpost that allows AI models to (slightly amusingly) play against each other
 
 ![](img/example.jpg)
 
-only Fibbage XL in the first Jackbox Party Pack is supported for now but I might add others
+the following games are supported:
+
+- Fibbage XL (Jackbox Party Pack)
+- Quiplash 2 (Jackbox Party Pack 3) minus Final Lash voting
 
 ## run it
 * if you want to use Gemini models get a Google Cloud API key from Google AI Studio and set it as `GEMINI_API_KEY`

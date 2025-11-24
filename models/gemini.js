@@ -40,4 +40,30 @@ export class Gemini extends Model {
         });
         return response.text.trim();
     }
+
+    async generateQuiplashAnswer(prompt){
+        let response = await this.ai.models.generateContent({
+            model: this.modelVersion,
+            contents: prompt,
+            config: {
+                systemInstruction: this.systemPromptQuiplashAnswer,
+                thinkingConfig: this.thinkingConfig
+            }
+        });
+        
+        return response.text.trim();
+    }
+
+    async pickQuiplashAnswer(question, choices){
+        let response = await this.ai.models.generateContent({
+            model: this.modelVersion,
+            contents: `Question: "${question}"\nChoices: ${choices.map(choice => `"${choice}"`).join(", ")}`,
+            config: {
+                systemInstruction: this.systemPromptQuiplashVote,
+                thinkingConfig: this.thinkingConfig
+            }
+        });
+
+        return response.text.trim();
+    }
 }

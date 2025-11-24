@@ -27,4 +27,20 @@ export class xAI extends Model {
             prompt: `Question: "${question}"\nLies: ${lies.map(lie => `"${lie}"`).join(", ")}`
         })).text.trim();
     }
+
+    async generateQuiplashAnswer(prompt){
+        return (await generateText({
+            model: xai(this.modelVersion),
+            system: this.systemPromptQuiplashAnswer,
+            prompt: prompt
+        })).text.trim();
+    }
+
+    async pickQuiplashAnswer(question, choices){
+        return (await generateText({
+            model: xai(this.modelVersion),
+            system: this.systemPromptQuiplashVote,
+            prompt: `Question: "${question}"\nChoices: ${choices.map(choice => `"${choice}"`).join(", ")}`
+        })).text.trim();
+    }
 }

@@ -36,4 +36,28 @@ export class OpenAI extends Model {
 
         return response.output_text.trim();
     }
+
+    async generateQuiplashAnswer(prompt){
+        let response = await this.ai.responses.create({
+            model: this.modelVersion,
+            input: [
+                {role: 'system', content: this.systemPromptQuiplashAnswer},
+                {role: 'user', content: prompt}
+            ]
+        });
+        
+        return response.output_text.trim();
+    }
+
+    async pickQuiplashAnswer(question, choices){
+        let response = await this.ai.responses.create({
+            model: this.modelVersion,
+            input: [
+                {role: 'system', content: this.systemPromptQuiplashVote},
+                {role: 'user', content: `Question: "${question}"\nChoices: ${choices.map(choice => `"${choice}"`).join(", ")}`}
+            ]
+        });
+        
+        return response.output_text.trim();
+    }
 }
